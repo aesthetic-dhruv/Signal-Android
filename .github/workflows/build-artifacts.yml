@@ -46,8 +46,8 @@ permissions:
 jobs:
   build:
     name: "Build #${{ matrix.index }}"
-    runs-on: ubuntu-latest-8-cores
-    timeout-minutes: 50
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
     strategy:
       fail-fast: false
       matrix:
