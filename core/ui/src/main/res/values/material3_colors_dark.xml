@@ -1,42 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="signal_dark_colorPrimary">#B6C5FA</color>
-    <color name="signal_dark_colorPrimaryContainer">#464B5C</color>
-    <color name="signal_dark_colorSecondary">#C1C6DD</color>
-    <color name="signal_dark_colorSecondaryContainer">#414659</color>
-    <color name="signal_dark_colorSurface">#1B1C1F</color>
-    <color name="signal_dark_colorSurfaceVariant">#303133</color>
-    <color name="signal_dark_colorSurfaceVariantFill">#33FFFFFF</color>
-    <color name="signal_dark_colorBackground">#1B1C1F</color>
+    <!-- BaatCheet neon glass dark theme: obsidian #0D1516, electric cyan #00E5FF, magenta #FF2E93, violet #8B5CF6. -->
+    <color name="signal_dark_colorPrimary">#00E5FF</color>
+    <color name="signal_dark_colorPrimaryContainer">#8B5CF6</color>
+    <color name="signal_dark_colorSecondary">#FF2E93</color>
+    <color name="signal_dark_colorSecondaryContainer">#8B5CF6</color>
+    <color name="signal_dark_colorSurface">#0D1516</color>
+    <color name="signal_dark_colorSurfaceVariant">#162226</color>
+    <color name="signal_dark_colorSurfaceVariantFill">#3300E5FF</color>
+    <color name="signal_dark_colorBackground">#0D1516</color>
     <color name="signal_dark_colorError">#FFB4A9</color>
     <color name="signal_dark_colorErrorContainer">#930006</color>
-    <color name="signal_dark_colorOnPrimary">#1E2438</color>
-    <color name="signal_dark_colorOnPrimaryContainer">#DBE1FC</color>
-    <color name="signal_dark_colorOnSecondary">#2A3042</color>
-    <color name="signal_dark_colorOnSecondaryContainer">#DCE1F9</color>
+    <color name="signal_dark_colorOnPrimary">#0D1516</color>
+    <color name="signal_dark_colorOnPrimaryContainer">#FFFFFF</color>
+    <color name="signal_dark_colorOnSecondary">#FFFFFF</color>
+    <color name="signal_dark_colorOnSecondaryContainer">#FFFFFF</color>
     <color name="signal_dark_colorOnSurface">#E2E1E5</color>
     <color name="signal_dark_colorOnSurfaceVariant">#BEBFC5</color>
     <color name="signal_dark_colorOnSurfaceVariant1">#4D5059</color>
     <color name="signal_dark_colorOnBackground">#E2E1E5</color>
-    <color name="signal_dark_colorOutline">#5C5E65</color>
-    <color name="signal_dark_neutralSurface">#14FFFFFF</color>
-    <color name="signal_dark_neutralFill">#33FFFFFF</color>
+    <color name="signal_dark_colorOutline">#2A4A52</color>
+    <color name="signal_dark_neutralSurface">#1400E5FF</color>
+    <color name="signal_dark_neutralFill">#3300E5FF</color>
     <color name="signal_dark_colorOnCustom">#FFFFFF</color>
     <color name="signal_dark_colorOnCustomVariant">#B3FFFFFF</color>
 
-    <color name="signal_dark_colorSurface1">#23242A</color>
-    <color name="signal_dark_colorSurface2">#272A31</color>
-    <color name="signal_dark_colorSurface3">#2C2F37</color>
-    <color name="signal_dark_colorSurface4">#2E3039</color>
-    <color name="signal_dark_colorSurface5">#31343E</color>
+    <color name="signal_dark_colorSurface1">#101C1E</color>
+    <color name="signal_dark_colorSurface2">#132326</color>
+    <color name="signal_dark_colorSurface3">#16292E</color>
+    <color name="signal_dark_colorSurface4">#182F35</color>
+    <color name="signal_dark_colorSurface5">#1B353C</color>
 
     <color name="signal_dark_colorTransparent1">#0AFFFFFF</color>
     <color name="signal_dark_colorTransparent2">#1FFFFFFF</color>
     <color name="signal_dark_colorTransparent3">#29FFFFFF</color>
     <color name="signal_dark_colorTransparent4">#7AFFFFFF</color>
     <color name="signal_dark_colorTransparent5">#B8FFFFFF</color>
-    <color name="signal_dark_colorNeutral">#121212</color>
+    <color name="signal_dark_colorNeutral">#0D1516</color>
     <color name="signal_dark_colorNeutralVariant">#5C5C5C</color>
+
     <color name="signal_dark_colorTransparentInverse1">#0A000000</color>
     <color name="signal_dark_colorTransparentInverse2">#14000000</color>
     <color name="signal_dark_colorTransparentInverse3">#29000000</color>
@@ -45,8 +47,8 @@
     <color name="signal_dark_colorNeutralInverse">#E0FFFFFF</color>
     <color name="signal_dark_colorNeutralVariantInverse">#A3FFFFFF</color>
 
-    <color name="signal_dark_colorBackground_92">#EB1B1C1F</color>
-    <color name="signal_dark_colorSurface_87">#DE1B1C1F</color>
-    <color name="signal_dark_colorSurface5_80">#CC31343E</color>
-    <color name="signal_dark_colorSurfaceVariant_92">#EB303133</color>
+    <color name="signal_dark_colorBackground_92">#EB0D1516</color>
+    <color name="signal_dark_colorSurface_87">#DE0D1516</color>
+    <color name="signal_dark_colorSurface5_80">#CC1B353C</color>
+    <color name="signal_dark_colorSurfaceVariant_92">#EB162226</color>
 </resources>
