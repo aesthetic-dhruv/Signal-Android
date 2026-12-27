@@ -1,0 +1,86 @@
+name: BaatCheet nightly APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/baatcheet-nightly.yml"
+      - "app/**"
+      - "core/**"
+      - "feature/**"
+      - "lib/**"
+      - "build-logic/**"
+      - "gradle/**"
+      - "*.gradle.kts"
+      - "gradle.properties"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: baatcheet-nightly
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build debug APK and publish nightly release
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        shell: bash
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-37" "build-tools;36.0.0" "ndk;28.2.13676358" "cmake;3.22.1"
+
+      - name: Build installable debug APK
+        shell: bash
+        run: ./gradlew :app:assemblePlayProdDebug --stacktrace
+
+      - name: Prepare BaatCheet-Signal.apk
+        shell: bash
+        run: |
+          set -euo pipefail
+          find app/build/outputs/apk -name "*.apk" -print
+          APK="$(find app/build/outputs/apk -name "*universal*.apk" | head -n 1)"
+          if [ -z "$APK" ]; then
+            APK="$(find app/build/outputs/apk -name "*.apk" -printf "%s %p\n" | sort -nr | head -n 1 | cut -d' ' -f2-)"
+          fi
+          test -n "$APK"
+          cp "$APK" BaatCheet-Signal.apk
+          ls -lh BaatCheet-Signal.apk
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: BaatCheet-Signal
+          path: BaatCheet-Signal.apk
+          if-no-files-found: error
+
+      - name: Publish nightly release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          NOTES="BaatCheet (Signal fork) debug APK built from commit ${{ github.sha }}. Based on Signal for Android; original features and AGPL-3.0 licensing/credit are retained. This is a debug-signed build for direct installation/testing."
+          if gh release view nightly > /dev/null 2>&1; then
+            gh release upload nightly BaatCheet-Signal.apk --clobber
+            gh release edit nightly --title "BaatCheet nightly" --notes "$NOTES" --prerelease
+          else
+            gh release create nightly BaatCheet-Signal.apk --target "${{ github.sha }}" --title "BaatCheet nightly" --notes "$NOTES" --prerelease
+          fi
